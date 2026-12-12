@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   K.COLLECTION — design tokens
+   Final brand palette (edit the hex values here to re-colour the site)
+   ------------------------------------------------------------------ */
+@theme inline {
+  --color-ivory: #f5f0e8; /* Warm Ivory     – main background          */
+  --color-blush: #e8d5d0; /* Dusty Blush    – soft section backgrounds */
+  --color-rose: #b98e86; /* Muted Rose     – subtle accents           */
+  --color-espresso: #49372d; /* Espresso Brown – headings, text, buttons  */
+  --color-cream: #fcfaf6; /* Soft Cream     – cards & light surfaces   */
+
+  /* Fonts: next/font injects --font-cormorant / --font-dm-sans (see app/layout.js) */
+  --font-serif: var(--font-cormorant, "Cormorant Garamond"), Georgia, serif;
+  --font-sans: var(--font-dm-sans, "DM Sans"), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  ::selection {
+    background-color: var(--color-blush);
+    color: var(--color-espresso);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-espresso);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Animated underline used on navigation / footer links */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+}
